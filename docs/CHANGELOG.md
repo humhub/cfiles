@@ -1,6 +1,10 @@
 Changelog
 =========
 
+0.19.4 (Unreleased)
+-------------------
+- Fix #299: The "Move to another Space" button was missing in the "Move files" dialog since 0.17.0
+
 0.19.3 - November 3, 2026
 -------------------------
 - Fix #298: Folder titles are now HTML-encoded in the "Move files" dialog (GHSA-j5vj-jfm4-2x2g); the current folder is now selected and expanded when the dialog opens; selected folder highlight no longer hides tree connectors; removed a missing icon reference
