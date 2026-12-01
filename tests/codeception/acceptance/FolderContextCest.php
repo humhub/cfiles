@@ -36,6 +36,7 @@ class FolderContextCest
         $I->waitForText('Edit folder', 10, '#globalModal');
         $I->fillField('Folder[title]', 'context2');
         $I->click('Save', '#globalModal');
+        $I->seeInCrumb('context2');
 
         $I->uploadFile();
 
