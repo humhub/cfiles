@@ -1,8 +1,8 @@
 Changelog
 =========
 
-0.19.4 (Unreleased)
--------------------
+0.19.4 - December 1, 2026
+-------------------------
 - Fix #299: The "Move to another Space" button was missing in the "Move files" dialog since 0.17.0
 
 0.19.3 - November 3, 2026
