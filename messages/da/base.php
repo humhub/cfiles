@@ -87,7 +87,7 @@ return [
   'Note: Changes of the folders visibility, will be inherited by all contained files and folders.' => '',
   'Older' => '',
   'Oldest first' => 'Ældste først',
-  'Open' => 'Åben',
+  'Open' => 'Åbn',
   'Open file folder' => '',
   'Open {name}' => '',
   'Parent Folder ID' => '',

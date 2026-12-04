@@ -131,7 +131,7 @@ return [
   'Username' => 'Όνομα χρήστη',
   'Users connect the files of their spaces and their profile as a network drive, with a password for each device (a personal access token).' => '',
   'Versions' => '',
-  'View' => 'Θέα',
+  'View' => 'Προβολή',
   'Visibility' => 'Ορατότητα',
   'WebDAV – Files' => '',
   'Work with the files of your spaces and your profile in Finder, Windows Explorer or any WebDAV client. Add a network drive there with these details.' => '',
