@@ -49,7 +49,7 @@ const listingCalls = () => globalThis.humhubStubs.client.get.mock.calls.filter((
 
 const statusMessages = () => {
     const reported = [];
-    globalThis.humhub.modules.vue.setStatusHandler((entry) => reported.push(entry));
+    globalThis.humhub.require('ui.status').setHandler((entry) => reported.push(entry));
     return reported;
 };
 
@@ -994,7 +994,7 @@ describe('CfilesFileBrowser', () => {
             // Nothing of it is on this level.
             expect(listingCalls()).toHaveLength(0);
 
-            globalThis.humhub.modules.vue.setStatusHandler(null);
+            globalThis.humhub.require('ui.status').setHandler(null);
         });
 
         // Captured when the upload starts: by the time it is in, another level may be open.
@@ -1012,7 +1012,7 @@ describe('CfilesFileBrowser', () => {
             await flushPromises();
 
             expect(reported.at(-1).message).toBe('1 file uploaded to sgadgasdg');
-            globalThis.humhub.modules.vue.setStatusHandler(null);
+            globalThis.humhub.require('ui.status').setHandler(null);
         });
 
         it('reports nothing for an upload into the open level', async () => {
@@ -1023,14 +1023,14 @@ describe('CfilesFileBrowser', () => {
             await flushPromises();
 
             expect(reported.filter((entry) => entry.level === 'success')).toHaveLength(0);
-            globalThis.humhub.modules.vue.setStatusHandler(null);
+            globalThis.humhub.require('ui.status').setHandler(null);
         });
 
         it('reports a per-file rejection rather than logging a transport error', async () => {
             // The bridge queues status messages until a handler is set; the StatusBar island
             // is what sets one in production.
             const reported = [];
-            globalThis.humhub.modules.vue.setStatusHandler((entry) => reported.push(entry));
+            globalThis.humhub.require('ui.status').setHandler((entry) => reported.push(entry));
 
             globalThis.humhubStubs.client.post = vi.fn(() => Promise.resolve({
                 results: [],
@@ -1045,7 +1045,7 @@ describe('CfilesFileBrowser', () => {
             expect(reported.at(-1).message).toContain('huge.iso');
             expect(reported.at(-1).message).toContain('File is too big');
 
-            globalThis.humhub.modules.vue.setStatusHandler(null);
+            globalThis.humhub.require('ui.status').setHandler(null);
         });
     });
 
@@ -1582,7 +1582,7 @@ describe('CfilesFileBrowser', () => {
             // Its item count changed.
             expect(listingCalls()).toHaveLength(1);
             expect(reported.at(-1).message).toBe('1 file uploaded to Entwürfe');
-            globalThis.humhub.modules.vue.setStatusHandler(null);
+            globalThis.humhub.require('ui.status').setHandler(null);
         });
 
         it('keeps a folder uploading until the last of its batches is in', async () => {
