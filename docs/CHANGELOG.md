@@ -3,6 +3,7 @@ Changelog
 
 1.0.0 - Unreleased
 ------------------
+- Chg: Vue bundle rebuilt for the ES module runtime of the core 1.20, with its manifest (humhub/humhub#8878)
 - Fix: The file browser's hidden file picker has a name (WAVE "Missing form label")
 - Enh: Cards instead of Bootstrap 3 panels, sizes in rem and the text styles of the core 1.20 (humhub/humhub#8777)
 - Enh: Colour tokens of the core 1.20 instead of the deprecated ones (humhub/humhub#8707)

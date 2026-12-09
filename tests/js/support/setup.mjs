@@ -37,7 +37,6 @@ import ViewSwitch from '@core/vue/ViewSwitch.vue';
 import CfilesItemForm from '../../../vue/CfilesItemForm.vue';
 
 await import('@core/resources/js/humhub/humhub.url.js');
-await import('@core/resources/js/humhub/humhub.vue.js');
 
 // The `user` filter type of the FilterBar (the Author filter), registered as the user module's
 // Vue entry does in production (`modules/user/vue/index.js`, loaded through UserVueAsset).
