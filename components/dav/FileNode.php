@@ -10,6 +10,7 @@ namespace humhub\modules\cfiles\components\dav;
 
 use humhub\modules\cfiles\models\File;
 use humhub\modules\cfiles\services\FolderContentService;
+use humhub\modules\dav\components\LockableFile;
 use humhub\modules\dav\components\UploadedBody;
 use Sabre\DAV\Exception\Conflict;
 use Sabre\DAV\Exception\Forbidden;
@@ -25,7 +26,7 @@ use Yii;
  *
  * @since 1.0
  */
-class FileNode extends \Sabre\DAV\File
+class FileNode extends \Sabre\DAV\File implements LockableFile
 {
     public function __construct(public readonly File $file)
     {
@@ -90,9 +91,17 @@ class FileNode extends \Sabre\DAV\File
     /**
      * @inheritdoc
      */
+    public function canLock(): bool
+    {
+        return $this->file->content->canEdit();
+    }
+
+    /**
+     * @inheritdoc
+     */
     public function put($data)
     {
-        if (!$this->file->content->canEdit()) {
+        if (!$this->canLock()) {
             throw new Forbidden(Yii::t('CfilesModule.base', 'You cannot change the file "{name}".', ['name' => $this->getName()]));
         }
 

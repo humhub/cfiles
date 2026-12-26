@@ -3,6 +3,7 @@ Changelog
 
 1.0.0 - Unreleased
 ------------------
+- Fix: Only those who may change a file can lock it over WebDAV
 - Chg: Vue bundle rebuilt for the ES module runtime of the core 1.20, with its manifest (humhub/humhub#8878)
 - Fix: The file browser's hidden file picker has a name (WAVE "Missing form label")
 - Enh: Cards instead of Bootstrap 3 panels, sizes in rem and the text styles of the core 1.20 (humhub/humhub#8777)

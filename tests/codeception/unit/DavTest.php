@@ -14,6 +14,7 @@ use humhub\modules\cfiles\models\Folder;
 use humhub\modules\cfiles\Module;
 use humhub\modules\cfiles\services\FolderContentService;
 use humhub\modules\content\models\Content;
+use humhub\modules\dav\components\LockBackend;
 use humhub\modules\dav\Module as DavModule;
 use humhub\modules\dav\tests\codeception\_support\DavTestClient;
 use humhub\modules\oauth\components\DeviceConnectionRegistry;
@@ -53,6 +54,7 @@ class DavTest extends HumHubDbTestCase
     {
         OAuthModule::instance()->activeGrant = null;
         Grant::deleteAll();
+        Yii::$app->db->createCommand()->delete(LockBackend::TABLE)->execute();
         Yii::$app->getModule('cfiles')->settings->delete('enableWebDav');
         OAuthModule::instance()->settings->delete('allowPersonalAccessTokens');
         Yii::$app->urlManager->enablePrettyUrl = $this->prettyUrl;
@@ -360,5 +362,26 @@ class DavTest extends HumHubDbTestCase
     {
         $this->assertSame(403, $this->dav()->request('DELETE', 'files/space-1/')->statusCode);
         $this->assertSame(403, $this->dav()->request('MOVE', 'files/space-1/', ['Destination' => '/dav/files/space-1-renamed/'])->statusCode);
+    }
+
+    public function testOnlyThoseWhoMayChangeAFileCanLockIt()
+    {
+        $this->file('locked.txt');
+        $lock = fn(string $user, string $path): Response => $this->dav($user)->request(
+            'LOCK',
+            $path,
+            ['Content-Type' => 'application/xml'],
+            '<d:lockinfo xmlns:d="DAV:"><d:lockscope><d:exclusive/></d:lockscope><d:locktype><d:write/></d:locktype></d:lockinfo>',
+        );
+
+        // User2 is a member of the space without the right to manage the files of others
+        $this->becomeUser('User2');
+        $this->assertSame(200, $this->dav('User2')->request('GET', 'files/space-1/locked.txt')->statusCode);
+        $this->assertSame(403, $lock('User2', 'files/space-1/locked.txt')->statusCode);
+        $this->assertSame(403, $lock('User2', 'files/space-1')->statusCode);
+
+        $this->becomeUser('Admin');
+        $this->assertSame(200, $lock('Admin', 'files/space-1/locked.txt')->statusCode);
+        $this->assertSame(201, $lock('Admin', 'files/space-1/new.txt')->statusCode);
     }
 }
