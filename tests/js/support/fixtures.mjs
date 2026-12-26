@@ -141,10 +141,10 @@ export const browserProps = (listing, over = {}) => ({
     contentContainerId: CONTAINER_ID,
     // What FolderList::definitions() renders (FilterDefinition::toArray()).
     filters: [
-        { key: 'q', type: 'text', label: 'Search', placeholder: 'Search', placement: 'primary' },
-        { key: 'userId', type: 'user', label: 'Author', placement: 'primary' },
+        { key: 'q', type: 'text', label: 'Search', placeholder: 'Search' },
+        { key: 'userId', type: 'user', label: 'Author' },
         // The container's topics and the global ones (FolderList::topicFilter()).
-        { key: 'topicId', type: 'topic', label: 'Topic', multiple: true, props: { containerId: CONTAINER_ID }, placement: 'primary' },
+        { key: 'topicId', type: 'topic', label: 'Topic', multiple: true, props: { containerId: CONTAINER_ID } },
         {
             key: 'type',
             type: 'select',
@@ -157,7 +157,6 @@ export const browserProps = (listing, over = {}) => ({
                 { value: 'presentation', label: 'Presentations' },
                 { value: 'media', label: 'Audio & Video' },
             ],
-            placement: 'primary',
         },
         {
             key: 'modified',
@@ -170,7 +169,6 @@ export const browserProps = (listing, over = {}) => ({
                 { value: '12m', label: 'Last 12 months' },
                 { value: 'older', label: 'Older' },
             ],
-            placement: 'primary',
         },
         {
             key: 'sort',
@@ -184,7 +182,6 @@ export const browserProps = (listing, over = {}) => ({
                 { value: 'largest', label: 'Largest first' },
                 { value: 'smallest', label: 'Smallest first' },
             ],
-            placement: 'primary',
         },
     ],
     // The filter values the page was built with (BrowseController::firstListing()).
@@ -245,9 +242,9 @@ export const globalFilters = () => {
 
     return [
         q,
-        { key: 'spaceId', type: 'space', label: 'Space', placeholder: 'Space', multiple: true, props: { scope: 'member' }, placement: 'primary' },
+        { key: 'spaceId', type: 'space', label: 'Space', placeholder: 'Space', multiple: true, props: { scope: 'member' } },
         userId,
-        { key: 'topicId', type: 'topic', label: 'Topic', placeholder: 'Topic', multiple: true, placement: 'primary' },
+        { key: 'topicId', type: 'topic', label: 'Topic', placeholder: 'Topic', multiple: true },
         type,
         modified,
         sort,

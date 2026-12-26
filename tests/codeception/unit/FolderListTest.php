@@ -309,10 +309,6 @@ class FolderListTest extends HumHubDbTestCase
             ['7d' => 'Last 7 days', '30d' => 'Last 30 days', '12m' => 'Last 12 months', 'older' => 'Older'],
             array_column($definitions['modified']['options'], 'label', 'value'),
         );
-
-        foreach ($definitions as $definition) {
-            $this->assertSame('primary', $definition['placement']);
-        }
     }
 
     public function testInvalidFilterValuesAreRefused()
