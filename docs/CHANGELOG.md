@@ -1,6 +1,11 @@
 Changelog
 =========
 
+0.17.6 - Unreleased
+-------------------
+- Fix: Folder titles are now HTML-encoded in the status message shown after moving an item by drag and drop (GHSA-wfr9-8r5j-r5c5)
+- Fix: Folder titles are now HTML-encoded in the "Move files" dialog (GHSA-j5vj-jfm4-2x2g)
+
 0.17.5 - October 12, 2026
 -------------------------
 - Enh: Automated code refactoring for HumHub 1.18.1 using Rector

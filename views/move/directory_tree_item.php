@@ -1,6 +1,7 @@
 <?php
 
-use humhub\modules\cfiles\models\Folder;
+use humhub\helpers\Html;
+
 /**
  * @link https://www.humhub.org/
  * @copyright Copyright (c) 2017 HumHub GmbH & Co. KG
@@ -13,7 +14,7 @@ use humhub\modules\cfiles\models\Folder;
 ?>
 
 <li>
-    <span class='selectable' data-id="<?= $folder['folder']->id ?>"><?= $folder['folder']->title ?></span>
+    <span class='selectable' data-id="<?= $folder['folder']->id ?>"><?= Html::encode($folder['folder']->title) ?></span>
     <?php if (!empty($folder['subfolders'])) : ?>
         <ul>
             <?php foreach ($folder['subfolders'] as $subfolder) : ?>

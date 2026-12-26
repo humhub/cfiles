@@ -8,6 +8,7 @@
 
 namespace humhub\modules\cfiles\controllers;
 
+use humhub\helpers\Html;
 use humhub\modules\cfiles\models\File;
 use humhub\modules\cfiles\models\FileSystemItem;
 use humhub\modules\cfiles\models\Folder;
@@ -84,15 +85,16 @@ class MoveController extends BaseController
         }
 
         // Move the dropped Item(File/Folder) to the target Folder
+        // The status bar inserts the returned messages as HTML, so titles must be encoded
         if (!$targetFolder->moveItem($droppedItem)) {
             return $this->asJson([
-                'error' => $droppedItem->getFirstError($droppedItem->getTitle()) ?? Yii::t('CfilesModule.base', 'Could not move the item!'),
+                'error' => Html::encode($droppedItem->getFirstError($droppedItem->getTitle()) ?? Yii::t('CfilesModule.base', 'Could not move the item!')),
             ]);
         }
 
         $resultData = [
-            'movedItemName' => $droppedItem->getTitle(),
-            'targetFolderName' => $targetFolder->getTitle(),
+            'movedItemName' => Html::encode($droppedItem->getTitle()),
+            'targetFolderName' => Html::encode($targetFolder->getTitle()),
         ];
         if ($droppedItem instanceof File) {
             return $this->asJson([
