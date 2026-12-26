@@ -1,8 +1,8 @@
 Changelog
 =========
 
-0.17.6 - Unreleased
--------------------
+0.17.6 - December 26, 2026
+--------------------------
 - Fix: Folder titles are now HTML-encoded in the status message shown after moving an item by drag and drop (GHSA-wfr9-8r5j-r5c5)
 - Fix: Folder titles are now HTML-encoded in the "Move files" dialog (GHSA-j5vj-jfm4-2x2g)
 
