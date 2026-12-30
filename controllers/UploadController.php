@@ -12,7 +12,6 @@ use humhub\modules\content\models\Content;
 use Yii;
 use yii\web\HttpException;
 use humhub\components\ActiveRecord;
-use humhub\modules\cfiles\models\Folder;
 use humhub\modules\cfiles\actions\UploadAction;
 use humhub\modules\cfiles\permissions\WriteAccess;
 use humhub\modules\cfiles\models\File;
@@ -51,14 +50,15 @@ class UploadController extends BrowseController
             throw new HttpException(400);
         }
 
-        $folder = Folder::findOne($fid);
+        $folder = $this->getCurrentFolder();
 
         $errors = [];
 
         foreach ($guids as $guid) {
             $cFile = ModelFile::findOne(['guid' => $guid]);
 
-            if (!$cFile) {
+            // Only a file of the current user that is not attached to a record yet, e.g. created by a file handler
+            if (!$cFile || $cFile->isAssigned() || $cFile->created_by != Yii::$app->user->id) {
                 $error = Yii::t('CfilesModule.base', 'Could not import file with guid {guid}. File not found', ['guid' => $guid]);
                 $errors[] = $error;
                 Yii::error($error);

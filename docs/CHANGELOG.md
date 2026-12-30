@@ -1,6 +1,10 @@
 Changelog
 =========
 
+0.17.7 - Unreleased
+-------------------
+- Fix: Only own files that are not attached to other content can be imported into a folder (GHSA-6crr-vv6j-x8h2)
+
 0.17.6 - December 26, 2026
 --------------------------
 - Fix: Folder titles are now HTML-encoded in the status message shown after moving an item by drag and drop (GHSA-wfr9-8r5j-r5c5)

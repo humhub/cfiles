@@ -9,7 +9,7 @@
         "organisation",
         "sharing"
     ],
-    "version": "0.17.6",
+    "version": "0.17.7",
     "humhub": {
         "minVersion": "1.18.1",
         "maxVersion": "1.18"
