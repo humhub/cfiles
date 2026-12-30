@@ -1,8 +1,8 @@
 Changelog
 =========
 
-0.19.6 - Unreleased
--------------------
+0.19.6 - December 30, 2026
+--------------------------
 - Fix: Only own files that are not attached to other content can be imported into a folder (GHSA-6crr-vv6j-x8h2)
 
 0.19.5 - December 26, 2026
