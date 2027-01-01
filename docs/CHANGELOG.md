@@ -1,6 +1,10 @@
 Changelog
 =========
 
+0.19.7 (Unreleased)
+-------------------
+- Enh: Automated code refactoring for HumHub 1.19 using Rector
+
 0.19.6 - December 30, 2026
 --------------------------
 - Fix: Only own files that are not attached to other content can be imported into a folder (GHSA-6crr-vv6j-x8h2)

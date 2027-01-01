@@ -196,7 +196,7 @@ abstract class FileSystemItem extends ContentActiveRecord implements ItemInterfa
 
     public function hasAttributeChanged($attributeName)
     {
-        return $this->hasAttribute($attributeName) && ($this->isNewRecord || $this->getOldAttribute($attributeName) != $this->$attributeName);
+        return $this->hasAttribute($attributeName) && ($this->isNewRecord || $this->getOldAttribute($attributeName) != $this->{$attributeName});
     }
 
     public function is(FileSystemItem $item)
