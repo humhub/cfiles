@@ -646,7 +646,7 @@ class Folder extends FileSystemItem
 
     public function noSpaces($attribute, $params)
     {
-        if (trim((string) $this->$attribute) !== $this->$attribute) {
+        if (trim((string) $this->{$attribute}) !== $this->{$attribute}) {
             $this->addError($attribute, Yii::t('CfilesModule.base', 'Folder should not start or end with blank space.'));
         }
     }

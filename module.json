@@ -9,7 +9,7 @@
         "organisation",
         "sharing"
     ],
-    "version": "0.19.6",
+    "version": "0.19.7",
     "humhub": {
         "minVersion": "1.19",
         "maxVersion": "1.19"
@@ -25,7 +25,6 @@
         {
             "name": "Julian Harrer"
         }
-
     ],
     "screenshots": [
         "resources/screenshot1.png",
